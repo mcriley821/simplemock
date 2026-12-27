@@ -135,10 +135,14 @@ func usage() {
 	flag.PrintDefaults()
 }
 
+func help() {
+	usage()
+	fmt.Fprint(flag.CommandLine.Output(), longHelp)
+}
+
 func helpExit(string) error {
 	flag.CommandLine.SetOutput(os.Stdout)
-	usage()
-	fmt.Fprint(os.Stdout, longHelp)
+	help()
 	os.Exit(0)
 	return nil
 }
