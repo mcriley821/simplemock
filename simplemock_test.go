@@ -16,6 +16,21 @@ import (
 	"golang.org/x/tools/go/packages"
 )
 
+func TestUsage(t *testing.T) {
+	original := flag.CommandLine
+	t.Cleanup(func() { flag.CommandLine = original })
+	flag.CommandLine = flag.NewFlagSet("simplemock", flag.ContinueOnError)
+
+	var out bytes.Buffer
+	flag.CommandLine.SetOutput(&out)
+	flag.String("iface", "", "interface to mock")
+	usage()
+
+	assert.True(t, strings.HasPrefix(out.String(), usageLine[1:]))
+	assert.Contains(t, out.String(), "-iface string")
+	assert.NotContains(t, out.String(), longHelp)
+}
+
 func TestTypeString(t *testing.T) {
 	ioReader := func() types.Type {
 		pkg := types.NewPackage("io", "io")
